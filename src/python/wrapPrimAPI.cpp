@@ -4,23 +4,23 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdHydra/renderPassAPI.h"
-#include "pxr/usd/usd/schemaBase.h"
+#include <pxr/usdHydra/primAPI.h>
+#include <pxr/usd/schemaBase.h>
 
-#include "pxr/usd/sdf/primSpec.h"
+#include <pxr/sdf/primSpec.h>
 
-#include "pxr/usd/usd/pyConversions.h"
-#include "pxr/base/tf/pyAnnotatedBoolResult.h"
-#include "pxr/base/tf/pyContainerConversions.h"
-#include "pxr/base/tf/pyResultConversions.h"
-#include "pxr/base/tf/pyUtils.h"
-#include "pxr/base/tf/wrapTypeHelpers.h"
+#include <pxr/usd/pyConversions.h>
+#include <pxr/tf/pyAnnotatedBoolResult.h>
+#include <pxr/tf/pyContainerConversions.h>
+#include <pxr/tf/pyResultConversions.h>
+#include <pxr/tf/pyUtils.h>
+#include <pxr/tf/wrapTypeHelpers.h>
 
-#include "pxr/external/boost/python.hpp"
+#include <pxr/boost/python.hpp>
 
 #include <string>
 
-PXR_NAMESPACE_USING_DIRECTIVE
+USDHYDRA_NAMESPACE_USING_DIRECTIVE
 
 using namespace pxr_boost::python;
 
@@ -34,47 +34,47 @@ WRAP_CUSTOM;
 
         
 static UsdAttribute
-_CreateHydraRendererNameAttr(UsdHydraRenderPassAPI &self,
+_CreateHydraExpandInstancesAttr(UsdHydraPrimAPI &self,
                                       object defaultVal, bool writeSparsely) {
-    return self.CreateHydraRendererNameAttr(
-        UsdPythonToSdfType(defaultVal, SdfValueTypeNames->Token), writeSparsely);
+    return self.CreateHydraExpandInstancesAttr(
+        UsdPythonToSdfType(defaultVal, SdfValueTypeNames->Bool), writeSparsely);
 }
 
 static std::string
-_Repr(const UsdHydraRenderPassAPI &self)
+_Repr(const UsdHydraPrimAPI &self)
 {
     std::string primRepr = TfPyRepr(self.GetPrim());
     return TfStringPrintf(
-        "UsdHydra.RenderPassAPI(%s)",
+        "UsdHydra.PrimAPI(%s)",
         primRepr.c_str());
 }
 
-struct UsdHydraRenderPassAPI_CanApplyResult : 
+struct UsdHydraPrimAPI_CanApplyResult : 
     public TfPyAnnotatedBoolResult<std::string>
 {
-    UsdHydraRenderPassAPI_CanApplyResult(bool val, std::string const &msg) :
+    UsdHydraPrimAPI_CanApplyResult(bool val, std::string const &msg) :
         TfPyAnnotatedBoolResult<std::string>(val, msg) {}
 };
 
-static UsdHydraRenderPassAPI_CanApplyResult
+static UsdHydraPrimAPI_CanApplyResult
 _WrapCanApply(const UsdPrim& prim)
 {
     std::string whyNot;
-    bool result = UsdHydraRenderPassAPI::CanApply(prim, &whyNot);
-    return UsdHydraRenderPassAPI_CanApplyResult(result, whyNot);
+    bool result = UsdHydraPrimAPI::CanApply(prim, &whyNot);
+    return UsdHydraPrimAPI_CanApplyResult(result, whyNot);
 }
 
 } // anonymous namespace
 
-void wrapUsdHydraRenderPassAPI()
+void wrapUsdHydraPrimAPI()
 {
-    typedef UsdHydraRenderPassAPI This;
+    typedef UsdHydraPrimAPI This;
 
-    UsdHydraRenderPassAPI_CanApplyResult::Wrap<UsdHydraRenderPassAPI_CanApplyResult>(
+    UsdHydraPrimAPI_CanApplyResult::Wrap<UsdHydraPrimAPI_CanApplyResult>(
         "_CanApplyResult", "whyNot");
 
     class_<This, bases<UsdAPISchemaBase> >
-        cls("RenderPassAPI");
+        cls("PrimAPI");
 
     cls
         .def(init<UsdPrim>(arg("prim")))
@@ -103,10 +103,10 @@ void wrapUsdHydraRenderPassAPI()
         .def(!self)
 
         
-        .def("GetHydraRendererNameAttr",
-             &This::GetHydraRendererNameAttr)
-        .def("CreateHydraRendererNameAttr",
-             &_CreateHydraRendererNameAttr,
+        .def("GetHydraExpandInstancesAttr",
+             &This::GetHydraExpandInstancesAttr)
+        .def("CreateHydraExpandInstancesAttr",
+             &_CreateHydraExpandInstancesAttr,
              (arg("defaultValue")=object(),
               arg("writeSparsely")=false))
 

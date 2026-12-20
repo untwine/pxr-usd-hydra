@@ -16,13 +16,13 @@
 // 
 // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdHydra/api.h"
-#include "pxr/base/tf/staticData.h"
-#include "pxr/base/tf/token.h"
+#include <pxr/usdHydra/pxr.h>
+#include <pxr/usdHydra/api.h>
+#include <pxr/tf/staticData.h>
+#include <pxr/tf/token.h>
 #include <vector>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDHYDRA_NAMESPACE_OPEN_SCOPE
 
 
 /// \class UsdHydraTokensType
@@ -191,6 +191,6 @@ struct UsdHydraTokensType {
 /// for use in all public USD API.  \sa UsdHydraTokensType
 extern USDHYDRA_API TfStaticData<UsdHydraTokensType> UsdHydraTokens;
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDHYDRA_NAMESPACE_CLOSE_SCOPE
 
 #endif

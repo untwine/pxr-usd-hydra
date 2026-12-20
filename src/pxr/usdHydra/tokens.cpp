@@ -4,9 +4,9 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdHydra/tokens.h"
+#include <pxr/usdHydra/tokens.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDHYDRA_NAMESPACE_OPEN_SCOPE
 
 UsdHydraTokensType::UsdHydraTokensType() :
     black("black", TfToken::Immortal),
@@ -84,4 +84,4 @@ UsdHydraTokensType::UsdHydraTokensType() :
 
 TfStaticData<UsdHydraTokensType> UsdHydraTokens;
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDHYDRA_NAMESPACE_CLOSE_SCOPE

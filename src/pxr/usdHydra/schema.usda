@@ -9,7 +9,7 @@
 over "GLOBAL" (
     customData = {
         string libraryName           = "usdHydra"
-        string libraryPath           = "pxr/usd/usdHydra"
+        string libraryPath           = "pxr/usdHydra"
         dictionary libraryTokens = {
 
             dictionary HwPrimvar_1 = {

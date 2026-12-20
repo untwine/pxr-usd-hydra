@@ -4,27 +4,27 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdHydra/discoveryPlugin.h"
+#include <pxr/usdHydra/discoveryPlugin.h>
 
-#include "pxr/base/plug/plugin.h"
-#include "pxr/base/plug/thisPlugin.h"
+#include <pxr/plug/plugin.h>
+#include <pxr/plug/thisPlugin.h>
 
-#include "pxr/base/tf/diagnostic.h"
-#include "pxr/base/tf/fileUtils.h"
-#include "pxr/base/tf/stringUtils.h"
+#include <pxr/tf/diagnostic.h>
+#include <pxr/tf/fileUtils.h>
+#include <pxr/tf/stringUtils.h>
 
-#include "pxr/usd/ar/resolver.h"
-#include "pxr/usd/ar/resolverContext.h"
-#include "pxr/usd/ar/resolverContextBinder.h"
+#include <pxr/ar/resolver.h>
+#include <pxr/ar/resolverContext.h>
+#include <pxr/ar/resolverContextBinder.h>
 
-#include "pxr/usd/usd/attribute.h"
-#include "pxr/usd/usd/stage.h"
+#include <pxr/usd/attribute.h>
+#include <pxr/usd/stage.h>
 
-#include "pxr/usd/usdShade/tokens.h"
-#include "pxr/usd/usdShade/shader.h"
-#include "pxr/usd/usdShade/shaderDefUtils.h"
+#include <pxr/usdShade/tokens.h>
+#include <pxr/usdShade/shader.h>
+#include <pxr/usdShade/shaderDefUtils.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDHYDRA_NAMESPACE_OPEN_SCOPE
 
 static std::string
 _GetShaderResourcePath(char const * resourceName="")
@@ -99,4 +99,4 @@ UsdHydraDiscoveryPlugin::DiscoverShaderNodes(const Context &context)
 SDR_REGISTER_DISCOVERY_PLUGIN(UsdHydraDiscoveryPlugin);
 
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDHYDRA_NAMESPACE_CLOSE_SCOPE
